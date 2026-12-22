@@ -10,7 +10,7 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- Roslyn / source generator -->
-    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.12.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.13.0" />
     <!-- Keep at 5.0.0, the compiler in SDK 10.0.100: a newer reference stops older SDKs loading the generator (CS9057). -->
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.0.0" />
     <!-- Runtime (also mirrored into the generator package; see CONTRIBUTING) -->
@@ -32,6 +32,6 @@
     <!-- Editor extensions (SSMS / Visual Studio) -->
     <PackageVersion Include="Microsoft.VSSDK.BuildTools" Version="18.5.40034" />
     <PackageVersion Include="Microsoft.VisualStudio.SDK" Version="17.14.40265" />
-    <PackageVersion Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+    <PackageVersion Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
   </ItemGroup>
 </Project>
