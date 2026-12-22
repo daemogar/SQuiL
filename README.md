@@ -30,7 +30,8 @@ your-query.squil  ──▶  SQuiL source generator  ──▶  strongly-typed C
 ## Requirements
 
 - .NET SDK 10.0 or later to build a consuming project. CI tests .NET 10 and 11.
-- The generator and runtime libraries target `netstandard2.0`, so generated
+- `SQuiL.Sqlite` and `SQuiL.Postgres` need a project on .NET 10 or later.
+- The generator, `SQuiL.Core` and `SQuiL.SqlServer` target `netstandard2.0`, so generated
   code runs anywhere the provider package's ADO.NET client is supported.
 - Three providers ship today — `SQuiL.SqlServer`, `SQuiL.Sqlite`, and
   `SQuiL.Postgres` — behind the same `ISqlDialect` seam; the dialect is

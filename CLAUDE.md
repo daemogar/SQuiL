@@ -722,7 +722,8 @@ Required NuGet packages, split by which package now carries them:
 - `SQuiL.SqlServer` (SQL Server provider, depends on `SQuiL.Core`):
   `Microsoft.Data.SqlClient` - SQL Server connectivity.
 - `SQuiL.Sqlite` (SQLite provider, depends on `SQuiL.Core`):
-  `Microsoft.Data.Sqlite` - SQLite connectivity.
+  `Microsoft.Data.Sqlite` - SQLite connectivity. Targets `net10.0` only: Microsoft.Data.Sqlite 11
+  ships no `netstandard2.0` build.
 - `SQuiL.Postgres` (PostgreSQL provider, depends on `SQuiL.Core`): `Npgsql` -
   PostgreSQL connectivity. Targets `net10.0` only (TODO #25): Npgsql 7+ ships
   no `netstandard2.0` build, and a conditioned per-TFM pin was invisible to
@@ -950,7 +951,7 @@ differ per dialect via `ISqlDialect`.
   (package `SQuiL.Postgres`, depends on `Npgsql`) carries the provider
   plumbing and `CreateError(NpgsqlException)`. `SQuiL.Postgres` **targets
   `net10.0` only** (one unconditioned Npgsql pin), unlike `SQuiL.Core`/
-  `SQuiL.SqlServer`/`SQuiL.Sqlite`, which target `netstandard2.0`. Do not
+  `SQuiL.SqlServer`, which target `netstandard2.0`. Do not
   re-add a `netstandard2.0` leg: Npgsql dropped it after 6.0.
 - **Input shred — `json_to_recordset`, not `json_each`.** Unlike SQLite's
   untyped `json_each`, PostgreSQL's `json_to_recordset(@json) AS x(col type,

@@ -78,6 +78,9 @@ from 1.0.0 onward.
   `SQuiLError`/`SQuiLException`/`SQuiLAggregateException` types are unchanged.
 
 ### Changed
+- **`SQuiL.Sqlite` now requires .NET 10 or later** (was `netstandard2.0`), because
+  `Microsoft.Data.Sqlite` 11 dropped `netstandard2.0`. The other Microsoft runtime packages
+  also move to 11.0.1; they still support .NET 10.
 - **Breaking:** the generated `SQuiLQueryAttribute`, `SQuiLQueryTransactionAttribute`,
   `SQuiLTableAttribute`, `QueryFiles` and `TableType` are now `internal` and
   `[Embedded]`, so they are private to the project that owns the query files.

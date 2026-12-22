@@ -50,17 +50,6 @@
       "allowedVersions": "<18.10"
     },
     {
-      "description": "Keep the runtime packages on 10.x: SQuiL supports .NET 10 and 11, and Microsoft.Data.Sqlite 11 drops netstandard2.0, which SQuiL.Sqlite targets. Patch/minor 10.x updates still flow.",
-      "matchPackageNames": [
-        "Microsoft.Bcl.Cryptography",
-        "Microsoft.Data.Sqlite",
-        "Microsoft.Extensions.Configuration",
-        "Microsoft.Extensions.DependencyInjection",
-        "System.Text.Json"
-      ],
-      "allowedVersions": "<11"
-    },
-    {
       "description": "Microsoft.CodeAnalysis.CSharp MUST stay at the Roslyn version in the first .NET 10 SDK (5.0). A newer one stops older SDKs loading the generator (CS9057); 5.12 broke every .NET 10 SDK.",
       "matchPackageNames": [
         "Microsoft.CodeAnalysis.CSharp"
@@ -78,7 +67,7 @@
       "enabled": false
     },
     {
-      "description": "Hold the CI .NET 10 SDK entries (dotnet-version in the workflows) on 10.0.x; build.yml also installs 11.0.x.",
+      "description": "Keep the .NET 10 SDK in the workflows (dotnet-version): tools/GuideRenderer runs on net10.0, and build.yml tests both .NET 10 and 11.",
       "matchDepNames": [
         "dotnet-sdk"
       ],
