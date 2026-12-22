@@ -336,7 +336,7 @@ public static class TestHelper
 		// without it, attribute/constant binding silently comes back empty (no diagnostics, just no
 		// symbol) rather than throwing.
 		List<MetadataReference> metareferences = [
-			.. Basic.Reference.Assemblies.Net100.References.All,
+			.. NetCore.References.All,
 			MetadataReference.CreateFromFile(typeof(IServiceCollection).Assembly.Location),
 			MetadataReference.CreateFromFile(typeof(IConfiguration).Assembly.Location),
 			MetadataReference.CreateFromFile(typeof(SQuiLDialectAttribute).Assembly.Location),

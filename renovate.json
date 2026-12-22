@@ -50,7 +50,7 @@
       "allowedVersions": "<18.10"
     },
     {
-      "description": "Hold the .NET 11 runtime packages (10.0.x -> 11.0.0) until Paul decides to move to .NET 11. Patch/minor 10.x updates still flow.",
+      "description": "Keep the runtime packages on 10.x: SQuiL supports .NET 10 and 11, and Microsoft.Data.Sqlite 11 drops netstandard2.0, which SQuiL.Sqlite targets. Patch/minor 10.x updates still flow.",
       "matchPackageNames": [
         "Microsoft.Data.Sqlite",
         "Microsoft.Extensions.Configuration",
@@ -58,6 +58,13 @@
         "System.Text.Json"
       ],
       "allowedVersions": "<11"
+    },
+    {
+      "description": "Microsoft.CodeAnalysis.CSharp MUST stay at the Roslyn version in the first .NET 10 SDK (5.0). A newer one stops older SDKs loading the generator (CS9057); 5.12 broke every .NET 10 SDK.",
+      "matchPackageNames": [
+        "Microsoft.CodeAnalysis.CSharp"
+      ],
+      "allowedVersions": "<5.1"
     },
     {
       "description": "Hold @types/node 26 with the Node 26 hold below. Patch/minor 24.x updates still flow.",
@@ -70,7 +77,7 @@
       "enabled": false
     },
     {
-      "description": "Hold the CI .NET SDK on 10.0.x (dotnet-version in the workflows) with the .NET 11 package hold above.",
+      "description": "Hold the CI .NET 10 SDK entries (dotnet-version in the workflows) on 10.0.x; build.yml also installs 11.0.x.",
       "matchDepNames": [
         "dotnet-sdk"
       ],

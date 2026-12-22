@@ -1,4 +1,3 @@
-﻿using Basic.Reference.Assemblies;
 
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -34,7 +33,7 @@ public class SQuiLRegistrationsTests
 	public void Scan_reads_markers_from_referenced_assemblies_in_ordinal_order()
 	{
 		var host = CSharpCompilation.Create("Host", [], [
-			.. Net100.References.All,
+			.. NetCore.References.All,
 			MetadataReference.CreateFromFile(typeof(SQuiLRegistrationAttribute).Assembly.Location),
 			Marked("Zeta"),
 			Marked("Alpha"),
@@ -55,7 +54,7 @@ public class SQuiLRegistrationsTests
 			public static class SQuiL{{name}}Extensions { }
 			""";
 		var compilation = CSharpCompilation.Create(name, [CSharpSyntaxTree.ParseText(source)], [
-			.. Net100.References.All,
+			.. NetCore.References.All,
 			MetadataReference.CreateFromFile(typeof(SQuiLRegistrationAttribute).Assembly.Location),
 		], new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 

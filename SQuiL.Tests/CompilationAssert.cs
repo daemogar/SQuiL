@@ -1,4 +1,3 @@
-using Basic.Reference.Assemblies;
 
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -50,7 +49,7 @@ public static class CompilationAssert
 			.Select(p => CSharpSyntaxTree.ParseText(p));
 
 		IEnumerable<MetadataReference> references = [
-			.. Net100.References.All,
+			.. NetCore.References.All,
 			MetadataReference.CreateFromFile(typeof(SQuiLBaseDataContext).Assembly.Location),
 			MetadataReference.CreateFromFile(typeof(IConfiguration).Assembly.Location),
 			MetadataReference.CreateFromFile(typeof(ConfigurationBuilder).Assembly.Location),

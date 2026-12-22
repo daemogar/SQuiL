@@ -19,11 +19,13 @@ jobs:
     - name: Checkout Repository
       uses: actions/checkout@v7.0.1
       
-    - name: Setup .NET 10
+    - name: Setup .NET 10 and 11
       uses: actions/setup-dotnet@v6.1.0
       with:
-        dotnet-version: 10.0.x
-        
+        dotnet-version: |
+          10.0.1xx
+          11.0.x
+
     - name: Restore Dependencies
       run: dotnet restore
       
@@ -46,6 +48,16 @@ jobs:
     - name: Test Generator
       # MTP mode (global.json "test.runner"): the project path needs --project.
       run: dotnet test --no-build --verbosity normal --project "./SQuiL.Tests/SQuiL.Tests.csproj"
+
+    # The steps above run on the newest installed SDK (11). An older SDK has an older
+    # compiler, which refuses a generator built against a newer Roslyn (CS9057), so pin
+    # the first .NET 10 SDK feature band and build + test again.
+    - name: Test Generator on the .NET 10 SDK
+      run: |
+        jq '.sdk = {version: "10.0.100", rollForward: "latestPatch"}' global.json > global.tmp && mv global.tmp global.json
+        dotnet --version
+        dotnet test --project "./SQuiL.Tests/SQuiL.Tests.csproj"
+        git checkout global.json
 
     # The required `build` check must also exercise the VS Code extension, so a
     # dependency bump that breaks `tsc` / `vsce package` is caught on the PR

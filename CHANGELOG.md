@@ -130,6 +130,9 @@ from 1.0.0 onward.
   `@Param_` / `@Return_` naming prefix.
 
 ### Fixed
+- **The generator loads on every .NET 10 SDK again.** It was built against Roslyn 5.12, so
+  .NET 10 SDKs skipped it with warning CS9057 and produced no generated code. It is now built
+  against Roslyn 5.0, and CI tests both the .NET 10 and .NET 11 SDKs.
 - **CS8618 on generated `*Request` properties.** A required reference-type parameter
   (`Declare @Param_Name varchar(10);`, no `= null`) was emitted as
   `public string Name { get; set; }`, which warned once per property in every consumer.

@@ -1,4 +1,3 @@
-﻿using Basic.Reference.Assemblies;
 
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -239,7 +238,7 @@ public class ConsumerProjectTests
 			assemblyName,
 			sources.Select(p => CSharpSyntaxTree.ParseText(p, cancellationToken: TestContext.Current.CancellationToken)),
 			[
-				.. Net100.References.All,
+				.. NetCore.References.All,
 				MetadataReference.CreateFromFile(typeof(SQuiLBaseDataContext).Assembly.Location),
 				MetadataReference.CreateFromFile(typeof(SqlServerDataContext).Assembly.Location),
 				MetadataReference.CreateFromFile(typeof(SqlConnection).Assembly.Location),

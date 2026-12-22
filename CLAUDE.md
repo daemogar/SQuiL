@@ -590,6 +590,9 @@ dotnet test SQuiL.Tests/SQuiL.Tests.csproj
 dotnet test SQuiL.Tests/SQuiL.Tests.csproj --filter "FullyQualifiedName~BasicIODeclareTests"
 ```
 
+Tests target `net10.0`, plus `net11.0` when the SDK is 11 or later. CI also builds and tests
+on a pinned 10.0.1xx SDK, because an unpinned build uses the newest SDK on the machine.
+
 Tests run on **Microsoft.Testing.Platform** (xunit.v3 4.x), opted in by the `test.runner` key in
 the root `global.json`. The test project is an `Exe` with no `Microsoft.NET.Test.Sdk`,
 `xunit.runner.visualstudio` or coverlet collector; don't re-add them. `--project <csproj>` is the
@@ -713,7 +716,8 @@ Select @Return_Count;
 Required NuGet packages, split by which package now carries them:
 - `SQuiL.Core` (generator + provider-neutral runtime): `Microsoft.CodeAnalysis.CSharp`
   (build-only, via the `SQuiL.SourceGenerator` project it packs) - Roslyn APIs
-  for source generation; `Microsoft.Extensions.Configuration` - connection-string
+  for source generation. **Pinned to 5.0.0**, the compiler in SDK 10.0.100: a newer
+  reference stops older SDKs loading the generator (CS9057, no generated code); `Microsoft.Extensions.Configuration` - connection-string
   lookup; `System.Text.Json` - the param-sharding JSON shred (`SQuiLJson`).
 - `SQuiL.SqlServer` (SQL Server provider, depends on `SQuiL.Core`):
   `Microsoft.Data.SqlClient` - SQL Server connectivity.
@@ -1073,7 +1077,7 @@ it gets CS9035. Value types and response properties never get it. The generator 
 the consumer has C# 11+ and `RequiredMemberAttribute`/`CompilerFeatureRequiredAttribute`
 (`SQuiLGenerator.SupportsRequiredMembers`); otherwise the plain property. The snapshot harness's
 compilation has no BCL, so snapshots never show `required`: `RequiredRequestMemberTests` compiles
-against .NET 10 references instead. Mirrored in all three previews.
+against real .NET references instead. Mirrored in all three previews.
 
 **Table columns** (unchanged — `null`/`not null` markers, valid T-SQL in a
 `table(...)` column list):
