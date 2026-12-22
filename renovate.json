@@ -52,6 +52,7 @@
     {
       "description": "Keep the runtime packages on 10.x: SQuiL supports .NET 10 and 11, and Microsoft.Data.Sqlite 11 drops netstandard2.0, which SQuiL.Sqlite targets. Patch/minor 10.x updates still flow.",
       "matchPackageNames": [
+        "Microsoft.Bcl.Cryptography",
         "Microsoft.Data.Sqlite",
         "Microsoft.Extensions.Configuration",
         "Microsoft.Extensions.DependencyInjection",
