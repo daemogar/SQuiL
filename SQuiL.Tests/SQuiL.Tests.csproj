@@ -1,7 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFramework>net10.0</TargetFramework>
+		<TargetFrameworks>net10.0</TargetFrameworks>
+		<!-- The .NET 10 SDK cannot build net11.0. -->
+		<TargetFrameworks Condition="$(NETCoreAppMaximumVersion) >= 11">$(TargetFrameworks);net11.0</TargetFrameworks>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 		<IsPackable>false</IsPackable>
@@ -16,7 +18,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Basic.Reference.Assemblies.Net100" PrivateAssets="all" />
 		<PackageReference Include="Microsoft.CodeAnalysis.Analyzers" PrivateAssets="all" />
 		<PackageReference Include="Microsoft.CodeAnalysis.CSharp" PrivateAssets="all" />
 		<PackageReference Include="Microsoft.Data.Sqlite" />
@@ -29,6 +30,16 @@
 		<PackageReference Include="Testcontainers.PostgreSql" />
 		<PackageReference Include="SGSnap.SourceGenerators" />
 		<PackageReference Include="xunit.v3" />
+	</ItemGroup>
+
+	<!-- Tests compile generated code against the reference set of the framework they run on. -->
+	<ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+		<PackageReference Include="Basic.Reference.Assemblies.Net100" PrivateAssets="all" />
+		<Using Include="Basic.Reference.Assemblies.Net100" Alias="NetCore" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+		<PackageReference Include="Basic.Reference.Assemblies.Net110" PrivateAssets="all" />
+		<Using Include="Basic.Reference.Assemblies.Net110" Alias="NetCore" />
 	</ItemGroup>
 
 	<ItemGroup>

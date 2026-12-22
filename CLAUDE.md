@@ -590,6 +590,9 @@ dotnet test SQuiL.Tests/SQuiL.Tests.csproj
 dotnet test SQuiL.Tests/SQuiL.Tests.csproj --filter "FullyQualifiedName~BasicIODeclareTests"
 ```
 
+Tests target `net10.0`, plus `net11.0` when the SDK is 11 or later. CI also builds and tests
+on a pinned 10.0.1xx SDK, because an unpinned build uses the newest SDK on the machine.
+
 Tests run on **Microsoft.Testing.Platform** (xunit.v3 4.x), opted in by the `test.runner` key in
 the root `global.json`. The test project is an `Exe` with no `Microsoft.NET.Test.Sdk`,
 `xunit.runner.visualstudio` or coverlet collector; don't re-add them. `--project <csproj>` is the
@@ -713,12 +716,14 @@ Select @Return_Count;
 Required NuGet packages, split by which package now carries them:
 - `SQuiL.Core` (generator + provider-neutral runtime): `Microsoft.CodeAnalysis.CSharp`
   (build-only, via the `SQuiL.SourceGenerator` project it packs) - Roslyn APIs
-  for source generation; `Microsoft.Extensions.Configuration` - connection-string
+  for source generation. **Pinned to 5.0.0**, the compiler in SDK 10.0.100: a newer
+  reference stops older SDKs loading the generator (CS9057, no generated code); `Microsoft.Extensions.Configuration` - connection-string
   lookup; `System.Text.Json` - the param-sharding JSON shred (`SQuiLJson`).
 - `SQuiL.SqlServer` (SQL Server provider, depends on `SQuiL.Core`):
   `Microsoft.Data.SqlClient` - SQL Server connectivity.
 - `SQuiL.Sqlite` (SQLite provider, depends on `SQuiL.Core`):
-  `Microsoft.Data.Sqlite` - SQLite connectivity.
+  `Microsoft.Data.Sqlite` - SQLite connectivity. Targets `net10.0` only: Microsoft.Data.Sqlite 11
+  ships no `netstandard2.0` build.
 - `SQuiL.Postgres` (PostgreSQL provider, depends on `SQuiL.Core`): `Npgsql` -
   PostgreSQL connectivity. Targets `net10.0` only (TODO #25): Npgsql 7+ ships
   no `netstandard2.0` build, and a conditioned per-TFM pin was invisible to
@@ -946,7 +951,7 @@ differ per dialect via `ISqlDialect`.
   (package `SQuiL.Postgres`, depends on `Npgsql`) carries the provider
   plumbing and `CreateError(NpgsqlException)`. `SQuiL.Postgres` **targets
   `net10.0` only** (one unconditioned Npgsql pin), unlike `SQuiL.Core`/
-  `SQuiL.SqlServer`/`SQuiL.Sqlite`, which target `netstandard2.0`. Do not
+  `SQuiL.SqlServer`, which target `netstandard2.0`. Do not
   re-add a `netstandard2.0` leg: Npgsql dropped it after 6.0.
 - **Input shred — `json_to_recordset`, not `json_each`.** Unlike SQLite's
   untyped `json_each`, PostgreSQL's `json_to_recordset(@json) AS x(col type,
@@ -1073,7 +1078,7 @@ it gets CS9035. Value types and response properties never get it. The generator 
 the consumer has C# 11+ and `RequiredMemberAttribute`/`CompilerFeatureRequiredAttribute`
 (`SQuiLGenerator.SupportsRequiredMembers`); otherwise the plain property. The snapshot harness's
 compilation has no BCL, so snapshots never show `required`: `RequiredRequestMemberTests` compiles
-against .NET 10 references instead. Mirrored in all three previews.
+against real .NET references instead. Mirrored in all three previews.
 
 **Table columns** (unchanged — `null`/`not null` markers, valid T-SQL in a
 `table(...)` column list):

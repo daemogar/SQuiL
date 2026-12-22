@@ -5,7 +5,8 @@ test, and work within the codebase.
 
 ## Prerequisites
 
-- **.NET SDK 10.0** or later.
+- **.NET SDK 11.0** plus the .NET 10 runtime to run the tests on both frameworks.
+  With only the .NET 10 SDK, the tests run on `net10.0` alone.
 - Windows is required only for the editor-extension projects (SSMS / Visual
   Studio); the generator, runtime library, and tests build cross-platform.
 

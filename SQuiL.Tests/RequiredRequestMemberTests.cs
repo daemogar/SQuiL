@@ -1,4 +1,3 @@
-using Basic.Reference.Assemblies;
 
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -20,7 +19,7 @@ using static Microsoft.CodeAnalysis.SourceGeneratorHelper;
 /// <c>#nullable enable</c>, which raised CS8618 once per property in every consumer. It is now
 /// emitted as <c>public required string X { get; set; }</c> when the consumer's compilation
 /// supports required members (C# 11+ and the runtime attributes), and unchanged otherwise.
-/// These tests compile against the real .NET 10 reference set, unlike the snapshot harness,
+/// These tests compile against the real .NET reference set, unlike the snapshot harness,
 /// whose bare compilation has no BCL and so never sees <c>RequiredMemberAttribute</c>.
 /// </summary>
 public class RequiredRequestMemberTests
@@ -143,7 +142,7 @@ public class RequiredRequestMemberTests
 			assemblyName: "RequiredRequestMember",
 			syntaxTrees: sources.Select(p => CSharpSyntaxTree.ParseText(p, parseOptions)),
 			references: [
-				.. Net100.References.All,
+				.. NetCore.References.All,
 				MetadataReference.CreateFromFile(typeof(SQuiLBaseDataContext).Assembly.Location),
 				MetadataReference.CreateFromFile(typeof(SqlServerDataContext).Assembly.Location),
 				MetadataReference.CreateFromFile(typeof(SqlConnection).Assembly.Location),

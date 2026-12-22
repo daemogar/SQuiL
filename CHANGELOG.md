@@ -78,6 +78,9 @@ from 1.0.0 onward.
   `SQuiLError`/`SQuiLException`/`SQuiLAggregateException` types are unchanged.
 
 ### Changed
+- **`SQuiL.Sqlite` now requires .NET 10 or later** (was `netstandard2.0`), because
+  `Microsoft.Data.Sqlite` 11 dropped `netstandard2.0`. The other Microsoft runtime packages
+  also move to 11.0.1; they still support .NET 10.
 - **Breaking:** the generated `SQuiLQueryAttribute`, `SQuiLQueryTransactionAttribute`,
   `SQuiLTableAttribute`, `QueryFiles` and `TableType` are now `internal` and
   `[Embedded]`, so they are private to the project that owns the query files.
@@ -130,6 +133,9 @@ from 1.0.0 onward.
   `@Param_` / `@Return_` naming prefix.
 
 ### Fixed
+- **The generator loads on every .NET 10 SDK again.** It was built against Roslyn 5.12, so
+  .NET 10 SDKs skipped it with warning CS9057 and produced no generated code. It is now built
+  against Roslyn 5.0, and CI tests both the .NET 10 and .NET 11 SDKs.
 - **CS8618 on generated `*Request` properties.** A required reference-type parameter
   (`Declare @Param_Name varchar(10);`, no `= null`) was emitted as
   `public string Name { get; set; }`, which warned once per property in every consumer.
